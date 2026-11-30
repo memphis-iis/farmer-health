@@ -27,3 +27,5 @@ media/
 .idea/
 .vscode/
 *.swp
+
+*.sqlite3-journal

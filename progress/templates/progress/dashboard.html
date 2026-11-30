@@ -54,11 +54,11 @@
         </tr>
       </thead>
       <tbody>
-        {% for assessment in assessments %}
+        {% for point in history %}
         <tr>
-          <td>{{ assessment.completed_at|date:"M d, Y" }}</td>
-          <td>{{ assessment.average_score|default:"—" }}</td>
-          <td>{{ assessment.weighted_score|default:"—" }}</td>
+          <td>{{ point.date|date:"M d, Y" }}</td>
+          <td>{{ point.average_score|default:"—" }}</td>
+          <td>{{ point.weighted_score|floatformat:2 }}</td>
         </tr>
         {% endfor %}
       </tbody>
