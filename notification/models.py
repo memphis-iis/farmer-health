@@ -3,7 +3,7 @@ from django.conf import settings
 from accounts.models import User
 
 # Create your models here.
-class Notication(models.Model):
+class Notification(models.Model):
 
     class Type(models.TextChoices):
         REMINDER = "REMINDER", "Reminder"
