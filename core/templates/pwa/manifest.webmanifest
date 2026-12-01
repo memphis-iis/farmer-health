@@ -1,0 +1,16 @@
+{% load static %}{
+  "name": "Farmer Health",
+  "short_name": "Farmer Health",
+  "description": "Check in, keep going.",
+  "id": "/",
+  "start_url": "{% url 'progress:dashboard' %}",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#245C3A",
+  "icons": [
+    {"src": "{% static 'core/icons/icon-192.png' %}", "sizes": "192x192", "type": "image/png"},
+    {"src": "{% static 'core/icons/icon-512.png' %}", "sizes": "512x512", "type": "image/png"},
+    {"src": "{% static 'core/icons/icon-maskable-512.png' %}", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
