@@ -30,7 +30,7 @@ class ProgressServiceTests(TestCase):
         self._make(2026, 10, 5, 3.0, 3.1)
         self._make(2026, 9, 5, 2.0, 2.1)
         scores = [p.weighted_score for p in self.service.weighted_trend(self.user)]
-        self.assertEqual(scores, [2.1, 3.1])
+        self.assertEqual(scores, [2.0, 2.5])
 
     def test_monthly_average(self):
         self._make(2026, 10, 1, 2.0, 2.0)

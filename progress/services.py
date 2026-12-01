@@ -1,21 +1,20 @@
-from dataclasses import dataclass
-from datetime import date
+
 from statistics import mean
 
 from django.utils import timezone
+from .scoring import ProgressPoint, SimpleAverageModel
+
+def __init__(self, repository=None, model=None):
+    self.repository = repository
+    self.model = model or SimpleAverageModel()
 
 
 
-@dataclass(frozen=True)
-class ProgressPoint:
-    date: date
-    average_score: float | None
-    weighted_score: float | None
-    tier: str
 
 class ProgressService:
-    def __init__(self, repository=None):
+    def __init__(self, repository=None, model=None):
         self.repository = repository
+        self.model = model or SimpleAverageModel()
 
     def _history(self, user):
         if self.repository is not None:
@@ -27,25 +26,25 @@ class ProgressService:
                 key=lambda a: a.completed_at,
             )
 
-    def weighted_trend(self, user) ->list[ProgressPoint]:
-        return[
-            ProgressPoint(
-                date=timezone.localtime(a.completed_at).date(),
-                average_score=a.weighted_score,
-                weighted_score=a.weighted_score, 
-                tier=a.tier,
-                )
-                for a in self._history(user)
-        ]
+    def weighted_trend(self, user) -> list[ProgressPoint]:
+        return self.model.weighted_history(user)
 
     def current_weighted_score(self, user) -> float | None:
-        history = self._history(user)
-        return history[-1].weighted_score if history else None
+        trend = self.weighted_trend(user)
+        return trend[-1].weighted_score if trend else None
 
     def trend_direction(self, user):
-        history = self._history(user)
-        return history[-1].trend_direction if history else None
+        scored = [
+            assessment for assessment in self._history(user)
+            if assessment.average_score is not None
+        ]
 
+        if not scored:
+            return None
+        latest = scored[-1]
+        result = self.model.score(user, latest)
+        return result.trend_direction
+        
     def assessements_in_month(self, user, year: int, month: int) -> list:
         return [
                 a for a in self._history(user)
