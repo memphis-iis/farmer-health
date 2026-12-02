@@ -1,6 +1,7 @@
 from django.contrib import admin
 
 from .models import AuditLog
+from .models import LandingMessage
 
 
 @admin.register(AuditLog)
@@ -24,3 +25,9 @@ class AuditLogAdmin(admin.ModelAdmin):
 
     def has_delete_permission(self, request, obj=None):
         return False
+
+@admin.register(LandingMessage)
+class LandingMessageAdmin(admin.ModelAdmin):
+    list_display = ("text", "is_active", "start_date", "end_date")
+    list_filter = ("is_active",)
+    search_fields = ("text",)
