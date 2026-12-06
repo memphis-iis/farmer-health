@@ -31,7 +31,7 @@ def dashboard(request):
     trend_labels = {
         "IMPROVING": "Improving",
         "STABLE": "Stable",
-        "DECLINED": "Worsening",
+        "DECLINED": "Declining",
         "WORSENING": "Worsening",
     }
 
