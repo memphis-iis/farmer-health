@@ -52,3 +52,20 @@ class Resource(models.Model):
  
         return geodesic((lat, lng), (self.latitude, self.longitude)).miles
  
+class ResourceService:
+    @staticmethod
+    def recommend(user):
+        from assessments.models import Assessment
+
+        latest_assessment = (
+            Assessment.objects
+            .filter(user=user, completed_at__isnull=False)
+            .exclude(tier="")
+            .order_by("-completed_at", "-id")
+            .first()
+        )
+
+        if latest_assessment is None:
+            return Resource.objects.none()
+
+        return Resource.objects.filter(tier=latest_assessment.tier)
