@@ -5,6 +5,15 @@ from django.shortcuts import render
 from assessments.models import Assessment
 from progress.services import ProgressService
 
+def score_icon(score):
+    """Map an average score (1-5, lower is better) to one of three icons."""
+    if score is None:
+        return {"icon": "➖", "label": "No data yet", "css_class": "", "is_symbol": False}
+    if score <= 2.5:
+        return {"icon": "heart_plus", "label": "Doing well", "css_class": "icon-good", "is_symbol": True}
+    if score <= 3.5:
+        return {"icon": "sunny", "label": "Fair", "css_class": "icon-fair", "is_symbol": True}
+    return {"icon": "wheat", "label": "Struggling", "css_class": "icon-poor", "is_symbol": True}
 
 @login_required
 def dashboard(request):
@@ -53,6 +62,7 @@ def dashboard(request):
         "assessments": assessments,
         "latest_assessment": latest_assessment,
         "average_score": average_score,
+        "average_score_icon": score_icon(average_score),
         "current_weighted_score": current_weighted_score,
         "wellbeing_tier": (
             latest_assessment.get_tier_display()
