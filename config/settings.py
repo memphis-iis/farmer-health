@@ -113,7 +113,7 @@ USE_I18N = True
 
 USE_TZ = True
 
-STATIC_URL = "static/"
+STATIC_URL = f"{FORCE_SCRIPT_NAME}/static/" if FORCE_SCRIPT_NAME else "static/"
 
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
