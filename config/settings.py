@@ -9,6 +9,7 @@ from pathlib import Path
 import dj_database_url
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+APP_VERSION = (BASE_DIR / "VERSION").read_text(encoding="utf-8").strip()
 
 SECRET_KEY = os.environ.get(
     "DJANGO_SECRET_KEY",
