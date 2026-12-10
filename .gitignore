@@ -29,3 +29,4 @@ media/
 *.swp
 
 *:Zone.Identifier
+*.sqlite3-journal

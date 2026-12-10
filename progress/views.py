@@ -23,13 +23,15 @@ def dashboard(request):
 
     # Reuse the existing ProgressService.
     service = ProgressService()
+    # Newest first for the table; same source as the weighted score card
+    history = list(reversed(service.weighted_trend(request.user)))
     current_weighted_score = service.current_weighted_score(request.user)
     trend_direction = service.trend_direction(request.user)
 
     trend_labels = {
         "IMPROVING": "Improving",
         "STABLE": "Stable",
-        "DECLINED": "Worsening",
+        "DECLINED": "Declining",
         "WORSENING": "Worsening",
     }
 
@@ -54,6 +56,7 @@ def dashboard(request):
         "latest_assessment": latest_assessment,
         "average_score": average_score,
         "current_weighted_score": current_weighted_score,
+        "history": history,
         "wellbeing_tier": (
             latest_assessment.get_tier_display()
             if latest_assessment else None
