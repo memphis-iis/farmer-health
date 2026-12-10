@@ -28,4 +28,5 @@ media/
 .vscode/
 *.swp
 
+*:Zone.Identifier
 *.sqlite3-journal
